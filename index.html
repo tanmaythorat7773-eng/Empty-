@@ -4,47 +4,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
 <title>AI Documentary Studio</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 16px;background:#111a2d;border-bottom:1px solid #293653}
-h1{font-size:24px;margin:0 0 8px}
-header p{color:#aab6ca;margin:0;font-size:13px}
-main{max-width:850px;margin:auto;padding:18px}
-.panel{background:#131d30;border:1px solid #293653;border-radius:14px;padding:17px;margin-bottom:17px}
-h2{font-size:17px;margin:0 0 15px}
-label{display:block;color:#c7d1e2;font-size:13px;margin:13px 0 7px}
-textarea,select,input{width:100%;padding:13px;background:#0b1323;color:white;border:1px solid #344563;border-radius:9px;font-size:15px}
-textarea{min-height:150px;resize:vertical}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:#6578ff;color:white;font-size:16px;font-weight:bold;margin-top:16px}
+body{
+margin:0;
+background:#090d18;
+color:#fff;
+font-family:Arial,sans-serif
+}
+header{
+padding:24px 18px;
+background:linear-gradient(120deg,#172344,#111629);
+border-bottom:1px solid #293653
+}
+h1{font-size:25px;margin:0 0 8px}
+header p,.muted{color:#aab6ca;font-size:13px;line-height:1.6}
+main{max-width:900px;margin:auto;padding:18px}
+.panel{
+background:#131d30;
+border:1px solid #293653;
+border-radius:14px;
+padding:17px;
+margin-bottom:17px
+}
+h2{font-size:17px;margin:0 0 14px}
+label{
+display:block;
+color:#c7d1e2;
+font-size:13px;
+margin:14px 0 7px
+}
+input,select,textarea{
+width:100%;
+padding:13px;
+background:#0b1323;
+color:white;
+border:1px solid #344563;
+border-radius:9px;
+font-size:15px
+}
+textarea{min-height:160px;resize:vertical}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px
+}
+button{
+width:100%;
+padding:14px;
+border:0;
+border-radius:9px;
+background:#6578ff;
+color:white;
+font-weight:bold;
+font-size:15px;
+margin-top:12px;
+cursor:pointer
+}
+button.secondary{background:#263858}
 button:active{opacity:.8}
-#preview{white-space:pre-wrap;color:#c8d5ea;line-height:1.6;font-size:14px}
-.note{font-size:12px;color:#9eacc4;line-height:1.6}
-footer{text-align:center;color:#8290a8;font-size:12px;padding:25px}
-@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.scene-card{
+background:#0b1323;
+border:1px solid #344563;
+border-radius:11px;
+padding:14px;
+margin:12px 0
+}
+.scene-card h3{color:#9baaff;font-size:15px}
+.scene-card p{
+font-size:13px;
+line-height:1.6;
+color:#c8d5ea;
+overflow-wrap:anywhere
+}
+.tag{
+display:inline-block;
+background:#263858;
+padding:5px 8px;
+border-radius:6px;
+font-size:11px;
+color:#dce4ff
+}
+#status{color:#a9b8ff;font-size:13px;line-height:1.6}
+footer{
+text-align:center;
+color:#8290a8;
+font-size:12px;
+padding:25px
+}
+@media(max-width:480px){
+.grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>🎬 AI Documentary Studio</h1>
-<p>Create cinematic documentary projects from your phone.</p>
+<p>Your mobile cinematic documentary production workspace.</p>
 </header>
+
 <main>
+
 <section class="panel">
-<h2>01 — Your Documentary</h2>
+<h2>01 — Documentary Script</h2>
+
 <label>Documentary title</label>
-<input id="title" placeholder="Enter your documentary title">
-<label>Paste your narration script</label>
-<textarea id="script" placeholder="Paste your complete documentary narration here..."></textarea>
-<label>Or upload your voice-over audio</label>
+<input id="title" placeholder="Enter documentary title">
+
+<label>Paste your complete narration</label>
+<textarea id="script" placeholder="Paste your documentary script here..."></textarea>
+
+<label>Upload voice-over audio</label>
 <input id="audio" type="file" accept="audio/*">
-<p class="note">Your audio stays in this browser session. You can use an existing voice-over.</p>
+
+<p class="muted">
+You can provide a script, an audio file, or both.
+Audio is not uploaded to a server by this starter version.
+</p>
 </section>
 
 <section class="panel">
-<h2>02 — Video Settings</h2>
+<h2>02 — Production Settings</h2>
+
 <div class="grid">
 <div>
 <label>Video duration</label>
@@ -55,74 +141,215 @@ footer{text-align:center;color:#8290a8;font-size:12px;padding:25px}
 <option>5 minutes</option>
 <option>10 minutes</option>
 <option>15 minutes</option>
+<option>20 minutes</option>
 </select>
 </div>
+
 <div>
 <label>Video format</label>
 <select id="format">
-<option value="9:16">9:16 — Shorts</option>
+<option value="9:16">9:16 — YouTube Shorts</option>
 <option value="16:9">16:9 — YouTube</option>
 </select>
 </div>
+
 <div>
-<label>Resolution</label>
+<label>Resolution target</label>
 <select id="resolution">
 <option>720p</option>
 <option selected>1080p</option>
-<option>4K (device dependent)</option>
+<option>4K — device dependent</option>
 </select>
 </div>
+
 <div>
-<label>Visual style</label>
+<label>Documentary style</label>
 <select id="style">
 <option>Cinematic Documentary</option>
 <option>Historical Documentary</option>
-<option>Dark Mystery</option>
+<option>Dark Mystery Documentary</option>
 <option>Science Documentary</option>
-<option>News Documentary</option>
+<option>Geography Documentary</option>
+<option>Business Documentary</option>
+<option>Crime History Documentary</option>
 </select>
 </div>
 </div>
 </section>
 
 <section class="panel">
-<h2>03 — Generate Project</h2>
-<p class="note">This starter version prepares your project details. Automatic AI narration, footage search, animation and MP4 rendering will be added in later development steps.</p>
-<button onclick="generate()">Prepare My Documentary</button>
+<h2>03 — Cinematic Scene Generator</h2>
+
+<p class="muted">
+Break your narration into scenes and prepare detailed visual prompts,
+camera directions and 2.5D animation ideas.
+</p>
+
+<button onclick="generateScenes()">Generate Cinematic Scenes</button>
+<p id="status"></p>
+<div id="sceneOutput"></div>
+
+<button class="secondary" onclick="downloadPlan()">
+Download Scene Plan
+</button>
 </section>
 
 <section class="panel">
-<h2>Project Preview</h2>
-<div id="preview">Your documentary project will appear here.</div>
+<h2>04 — Project Information</h2>
+<div id="projectInfo" class="muted">
+Your project information will appear here after scene generation.
+</div>
 </section>
+
 </main>
-<footer>AI Documentary Studio · Free starter edition</footer>
+
+<footer>
+AI Documentary Studio · Free starter edition
+</footer>
+
 <script>
-function generate(){
-const title=document.getElementById('title').value.trim();
-const script=document.getElementById('script').value.trim();
-const audio=document.getElementById('audio').files[0];
-if(!title){alert('Please enter a documentary title.');return;}
-if(!script&&!audio){alert('Please paste a script or upload voice-over audio.');return;}
-const details={
-title:title,
-script:script,
-duration:document.getElementById('duration').value,
-format:document.getElementById('format').value,
-resolution:document.getElementById('resolution').value,
-style:document.getElementById('style').value,
-audio:audio?audio.name:'No audio uploaded'
-};
-document.getElementById('preview').textContent=
-'PROJECT READY\n\n'+
-'Title: '+details.title+'\n'+
-'Duration: '+details.duration+'\n'+
-'Format: '+details.format+'\n'+
-'Resolution: '+details.resolution+'\n'+
-'Style: '+details.style+'\n'+
-'Audio: '+details.audio+'\n\n'+
-'Script:\n'+(details.script||'Audio narration uploaded.');
+let currentScenes = [];
+
+function splitScript(text){
+  return text
+    .replace(/\n+/g," ")
+    .split(/(?<=[.!?])\s+/)
+    .map(s=>s.trim())
+    .filter(s=>s.length>0);
+}
+
+function cameraMove(index){
+  const moves=[
+    "Slow cinematic push-in",
+    "Left-to-right camera pan",
+    "Slow zoom-out",
+    "Subtle parallax depth movement",
+    "Overhead cinematic movement",
+    "Dramatic close-up"
+  ];
+  return moves[index % moves.length];
+}
+
+function visualPrompt(sentence,style,index){
+  return "Create a realistic, cinematic "+style+
+  " visual illustrating: "+sentence+
+  ". Compose the image with a clear foreground, midground and background. "+
+  "Use atmospheric depth, realistic textures, professional lighting, "+
+  "documentary color grading and detailed environmental storytelling. "+
+  "Camera direction: "+cameraMove(index)+
+  ". Keep the image visually clear and suitable for a documentary video.";
+}
+
+function generateScenes(){
+  const title=document.getElementById("title").value.trim();
+  const script=document.getElementById("script").value.trim();
+  const audio=document.getElementById("audio").files[0];
+  const style=document.getElementById("style").value;
+
+  if(!title){
+    alert("Please enter your documentary title.");
+    return;
+  }
+
+  if(!script && !audio){
+    alert("Please enter a script or upload audio.");
+    return;
+  }
+
+  if(!script){
+    alert("Audio uploaded, but automatic speech transcription is not available yet. Please paste its narration script to generate scenes.");
+    return;
+  }
+
+  const sentences=splitScript(script);
+
+  if(sentences.length===0){
+    alert("Please enter a valid narration script.");
+    return;
+  }
+
+  currentScenes=sentences.map((sentence,index)=>({
+    number:index+1,
+    narration:sentence,
+    camera:cameraMove(index),
+    visual:visualPrompt(sentence,style,index)
+  }));
+
+  const output=document.getElementById("sceneOutput");
+  output.replaceChildren();
+
+  currentScenes.forEach(scene=>{
+    const card=document.createElement("article");
+    card.className="scene-card";
+
+    const heading=document.createElement("h3");
+    heading.textContent="Scene "+scene.number;
+
+    const tag=document.createElement("span");
+    tag.className="tag";
+    tag.textContent=scene.camera;
+
+    const narration=document.createElement("p");
+    narration.textContent="NARRATION: "+scene.narration;
+
+    const visual=document.createElement("p");
+    visual.textContent="VISUAL PROMPT: "+scene.visual;
+
+    const copy=document.createElement("button");
+    copy.className="secondary";
+    copy.textContent="Copy Visual Prompt";
+    copy.onclick=()=>copyText(scene.visual);
+
+    card.append(heading,tag,narration,visual,copy);
+    output.appendChild(card);
+  });
+
+  document.getElementById("status").textContent=
+    currentScenes.length+" cinematic scenes successfully planned.";
+
+  document.getElementById("projectInfo").textContent=
+    "Title: "+title+
+    " | Duration: "+document.getElementById("duration").value+
+    " | Format: "+document.getElementById("format").value+
+    " | Resolution: "+document.getElementById("resolution").value+
+    " | Style: "+style+
+    " | Scenes: "+currentScenes.length;
+}
+
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    alert("Visual prompt copied!");
+  }catch(e){
+    alert("Clipboard unavailable. You can select and copy the prompt manually.");
+  }
+}
+
+function downloadPlan(){
+  if(currentScenes.length===0){
+    alert("Generate scenes first.");
+    return;
+  }
+
+  const title=document.getElementById("title").value;
+  let content="DOCUMENTARY: "+title+"\n\n";
+
+  currentScenes.forEach(scene=>{
+    content+="SCENE "+scene.number+"\n";
+    content+="NARRATION: "+scene.narration+"\n";
+    content+="CAMERA: "+scene.camera+"\n";
+    content+="VISUAL PROMPT: "+scene.visual+"\n\n";
+  });
+
+  const blob=new Blob([content],{type:"text/plain"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="documentary-scene-plan.txt";
+  link.click();
+  URL.revokeObjectURL(url);
 }
 </script>
+
 </body>
 </html>
