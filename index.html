@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>AI Documentary Studio</title>
+<style>
+:root{--bg:#080b12;--panel:#111725;--panel2:#171f30;--line:#263249;--text:#f4f6fb;--muted:#9aa8bd;--accent:#7c5cff;--accent2:#24c8c8;--danger:#ff647c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 0%,#182044 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 16px;border-bottom:1px solid var(--line);background:#090d17eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:20px;font-weight:900;letter-spacing:-.5px}
+.logo span{color:#a998ff}
+.tag{font-size:11px;border:1px solid #385b63;color:#80e4d7;border-radius:30px;padding:7px 10px}
+main{max-width:1100px;margin:24px auto;padding:0 14px 50px}
+h1{font-size:clamp(27px,5vw,43px);margin:15px 0 8px;letter-spacing:-1.5px}
+.sub{color:var(--muted);line-height:1.6;margin:0 0 24px}
+.panel{background:linear-gradient(145deg,#131b2a,#0e1420);border:1px solid var(--line);border-radius:17px;padding:17px;margin:15px 0}
+h2{font-size:17px;margin:0 0 14px}
+label{display:block;font-size:12px;color:#bdc8d9;margin:13px 0 7px}
+input,textarea,select{width:100%;background:#080e19;border:1px solid #2b3850;border-radius:10px;padding:12px;color:white;font:inherit;outline:none}
+textarea{min-height:160px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button{border:0;border-radius:10px;padding:12px 15px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#222d43;border:1px solid #34445e}
+button.teal{background:#087f83}
+button.danger{background:#582536}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.small{font-size:11px;color:var(--muted);line-height:1.5}
+.status{padding:11px;border-radius:10px;background:#101a2a;color:#aebbd0;font-size:12px;margin-top:12px;line-height:1.5}
+.progress{height:6px;background:#263249;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
+.scene{border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;background:#0c1320}
+.scenehead{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.scenehead strong{font-size:13px}
+.scene p{font-size:13px;line-height:1.6;color:#d4dbea}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.result{background:#080e19;border:1px solid #263249;border-radius:10px;overflow:hidden}
+.result img{width:100%;height:120px;object-fit:cover;display:block;background:#19243a}
+.result div{padding:8px;font-size:10px;color:#aebbd0;line-height:1.5}
+.result button{width:100%;border-radius:0;padding:9px;font-size:11px}
+.preview{position:relative;overflow:hidden;border-radius:13px;background:linear-gradient(130deg,#111b36,#263e58,#111);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center}
+.preview img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.8}
+.preview:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,transparent 80%)}
+.previewText{z-index:1;position:relative;padding:20px;text-shadow:0 2px 8px #000}
+.previewText h3{font-size:clamp(18px,4vw,30px);margin:0 0 8px}
+.previewText p{font-size:13px;margin:0}
+.thumb{width:100%;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(120deg,#10182e,#6343a8,#111);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:clamp(22px,5vw,40px);font-weight:900;text-shadow:0 3px 10px #000}
+footer{text-align:center;color:#65738a;font-size:11px;padding:20px}
+@media(min-width:700px){.results{grid-template-columns:repeat(4,minmax(0,1fr))}.result img{height:145px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.panel{padding:13px}.tag{font-size:9px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head">
+  <div class="logo">DOCU<span>MENTARY</span> STUDIO</div>
+  <div class="tag">FREE BROWSER EDITION</div>
+ </div>
+</header>
+
+<main>
+ <h1>Make your next documentary.</h1>
+ <p class="sub">Turn a narration script into a scene plan, discover matching images, preview your documentary and export a video from your browser.</p>
+
+ <section class="panel">
+  <h2>01 — Your documentary</h2>
+  <label for="projectTitle">Documentary title</label>
+  <input id="projectTitle" placeholder="Example: The Mystery of the Lost City">
+  <label for="script">Paste your narration script</label>
+  <textarea id="script" placeholder="Paste your complete documentary narration here..."></textarea>
+  <div class="grid">
+   <div>
+    <label for="duration">Target duration</label>
+    <select id="duration">
+     <option value="30">30 seconds</option>
+     <option value="60" selected>1 minute</option>
+     <option value="120">2 minutes</option>
+     <option value="180">3 minutes</option>
+     <option value="300">5 minutes</option>
+     <option value="600">10 minutes</option>
+    </select>
+   </div>
+   <div>
+    <label for="ratio">Video format</label>
+    <select id="ratio">
+     <option value="16:9">16:9 — YouTube</option>
+     <option value="9:16">9:16 — Shorts / Reels</option>
+     <option value="1:1">1:1 — Square</option>
+    </select>
+   </div>
+   <div>
+    <label for="quality">Export size</label>
+    <select id="quality">
+     <option value="1280">720p</option>
+     <option value="1920" selected>1080p (browser permitting)</option>
+    </select>
+   </div>
+   <div>
+    <label for="look">Visual mood</label>
+    <select id="look">
+     <option value="cinematic documentary">Cinematic documentary</option>
+     <option value="dark mystery">Dark mystery</option>
+     <option value="historical documentary">Historical documentary</option>
+     <option value="science documentary">Science documentary</option>
+     <option value="nature documentary">Nature documentary</option>
+     <option value="news investigation">News investigation</option>
+    </select>
+   </div>
+  </div>
+  <div class="actions">
+   <button id="makeScenes">Create scene plan</button>
+   <button class="secondary" id="clear">Clear</button>
+  </div>
+  <div id="sceneStatus" class="status">Paste your script and create your scene plan.</div>
+ </section>
+
+ <section class="panel">
+  <h2>02 — Narration and voice-over</h2>
+  <label for="audioFile">Upload your recorded voice-over (optional for preview)</label>
+  <input type="file" id="audioFile" accept="audio/*">
+  <audio id="audioPlayer" controls style="width:100%;margin-top:12px;display:none"></audio>
+  <div class="actions">
+   <button class="teal" id="playVoice">Read script aloud</button>
+   <button class="secondary" id="pauseVoice">Pause / resume</button>
+   <button class="danger" id="stopVoice">Stop voice</button>
+  </div>
+  <label for="voiceSelect">Device voice</label>
+  <select id="voiceSelect"><option value="">Default device voice</option></select>
+  <p class="small">Speech uses voices installed on your device through your browser. Voice availability and language depend on your phone. Browser speech is for listening and is not included in exported video.</p>
+ </section>
+
+ <section class="panel">
+  <h2>03 — Automatic scene images</h2>
+  <p class="small">The app searches Openverse for images related to each scene. Choose an image to use in the preview and video. Image availability, licenses and search results vary.</p>
+  <div class="actions">
+   <button id="searchAll" class="teal">Find images for all scenes</button>
+   <button id="downloadPlan" class="secondary">Download scene plan</button>
+  </div>
+  <div class="progress"><div id="searchProgress"></div></div>
+  <div id="scenes"><p class="small">Your scene cards will appear here after you create a scene plan.</p></div>
+ </section>
+
+ <section class="panel">
+  <h2>04 — Cinematic preview</h2>
+  <div class="preview" id="preview">
+   <div class="previewText"><h3>Your documentary</h3><p>Your selected scene will appear here.</p></div>
+  </div>
+  <div class="actions">
+   <button class="secondary" id="previous">Previous scene</button>
+   <button id="next">Next scene</button>
+  </div>
+  <div id="previewCount" class="small" style="margin-top:10px">No scenes yet</div>
+ </section>
+
+ <section class="panel">
+  <h2>05 — Create a thumbnail</h2>
+  <label for="thumbnailText">Thumbnail headline</label>
+  <input id="thumbnailText" placeholder="Enter a short, interesting headline">
+  <div class="actions"><button id="makeThumb">Create thumbnail</button><button class="secondary" id="saveThumb">Download thumbnail</button></div>
+  <div id="thumbnail" class="thumb" style="margin-top:14px">YOUR DOCUMENTARY</div>
+  <p class="small">Creates a simple graphic thumbnail using your title. It does not generate an AI photograph.</p>
+ </section>
+
+ <section class="panel">
+  <h2>06 — Export documentary video</h2>
+  <p class="small">The browser renders your selected scene images and captions into a video. Upload a voice-over above if you want narration audio included. Export depends on browser support and available phone memory.</p>
+  <div class="actions">
+   <button id="exportVideo">Render and export video</button>
+  </div>
+  <div class="progress"><div id="renderProgress"></div></div>
+  <div id="exportStatus" class="status">Create scenes and select images before exporting.</div>
+  <a id="videoDownload" style="display:none;color:#9c8bff;font-size:13px;margin-top:12px" download="documentary.webm">Download your video</a>
+ </section>
+
+ <footer>Documentary Studio · Browser-based tools · External image results are subject to their own licenses and availability.</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let scenes = [];
+let currentScene = 0;
+let selectedVoice = null;
+let audioUrl = null;
+let recording = false;
+
+function splitSentences(text){
+ return (text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[])
+  .map(s=>s.trim()).filter(s=>s.length>0);
+}
+function makeQuery(sentence){
+ const stop = new Set(["this","that","with","from","they","them","then","when","what","where","which","have","were","there","their","about","into","your","will","would","could","should","been","being","while","because","after","before","over","under","also","just","very","some","more","most","than","the","and","for","are","was","you","but","not","its","it's","his","her","our","out","all","one","two"]);
+ const words = sentence.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
+ return [...new Set(words)].slice(0,7).join(" ") || sentence.slice(0,60);
+}
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function createScenes(){
+ const text = $("script").value.trim();
+ if(!text){$("sceneStatus").textContent="Please paste your narration script first.";return;}
+ const sentences=splitSentences(text);
+ if(!sentences.length){$("sceneStatus").textContent="No usable sentences found.";return;}
+ scenes=sentences.map((text,i)=>({
+  id:i+1,text,query:makeQuery(text),images:[],image:null,credit:"",license:"",url:""
+ }));
+ currentScene=0;
+ renderScenes();
+ updatePreview();
+ $("sceneStatus").textContent=`Created ${scenes.length} scenes from your narration. Search for images to match them.`;
+ $("thumbnailText").value=$("projectTitle").value.trim()||"THE UNTOLD STORY";
+}
+function renderScenes(){
+ const host=$("scenes");
+ if(!scenes.length){host.innerHTML='<p class="small">No scenes yet.</p>';return;}
+ host.innerHTML=scenes.map((s,i)=>`
+ <article class="scene">
+  <div class="scenehead"><strong>SCENE ${i+1}</strong><span class="small">${s.image?"Image selected":"No image selected"}</span></div>
+  <p>${escapeHtml(s.text)}</p>
+  <label>Image search keywords</label>
+  <input id="query${i}" value="${escapeHtml(s.query)}">
+  <div class="actions">
+   <button class="secondary" onclick="searchOne(${i})">Find images</button>
+   <button class="secondary" onclick="showScene(${i})">Preview scene</button>
+  </div>
+  <div id="results${i}" class="results" style="margin-top:10px">
+   ${s.image?`<div class="result"><img src="${escapeHtml(s.image)}" alt="Selected image"><div>Selected image</div></div>`:""}
+  </div>
+ </article>`).join("");
+}
+function showScene(i){
+ if(i<0||i>=scenes.length)return;
+ currentScene=i;updatePreview();
+}
+function updatePreview(){
+ const s=scenes[currentScene];
+ if(!s){
+  $("preview").innerHTML='<div class="previewText"><h3>Your documentary</h3><p>Your selected scene will appear here.</p></div>';
+  $("previewCount").textContent="No scenes yet";return;
+ }
+ const img=s.image?`<img src="${escapeHtml(s.image)}" alt="Scene image">`:"";
+ $("preview").innerHTML=img+`<div class="previewText"><h3>${escapeHtml($("projectTitle").value||"DOCUMENTARY")}</h3><p>${escapeHtml(s.text)}</p></div>`;
+ $("previewCount").textContent=`Scene ${currentScene+1} of ${scenes.length}`;
+}
+async function searchOne(i){
+ const s=scenes[i];if(!s)return;
+ const q=$("query"+i).value.trim()||s.query;
+ s.query=q;
+ const host=$("results"+i);
+ host.innerHTML='<p class="small">Searching Openverse...</p>';
+ try{
+  const endpoint="https://api.openverse.org/v1/images/?q="+encodeURIComponent(q)+"&page_size=8";
+  const response=await fetch(endpoint);
+  if(!response.ok)throw new Error("Image search unavailable ("+response.status+").");
+  const data=await response.json();
+  s.images=data.results||[];
+  if(!s.images.length){host.innerHTML='<p class="small">No matching images found. Try different keywords.</p>';return;}
+  host.innerHTML=s.images.map((im,j)=>`
+   <div class="result">
+    <img loading="lazy" src="${escapeHtml(im.thumbnail||im.url)}" alt="${escapeHtml(im.title||"Search result")}">
+    <div>${escapeHtml(im.title||"Untitled image")}<br>By ${escapeHtml(im.creator||"Unknown creator")}<br>${escapeHtml(im.license||"License details unavailable")}</div>
+    <button onclick="selectImage(${i},${j})">Use image</button>
+   </div>`).join("");
+ }catch(err){
+  host.innerHTML=`<p class="small">${escapeHtml(err.message)} Check your internet connection and try again.</p>`;
+ }
+}
+function selectImage(i,j){
+ const im=scenes[i]?.images[j];if(!im)return;
+ scenes[i].image=im.url||im.thumbnail;
+ scenes[i].credit=im.creator||"Unknown creator";
+ scenes[i].license=im.license||"Check source license";
+ scenes[i].url=im.foreign_landing_url||im.url||"";
+ renderScenes();updatePreview();
+}
+async function searchAll(){
+ if(!scenes.length){$("sceneStatus").textContent="Create your scene plan first.";return;}
+ $("searchProgress").style.width="0%";
+ for(let i=0;i<scenes.length;i++){
+  await searchOne(i);
+  $("searchProgress").style.width=Math.round((i+1)/scenes.length*100)+"%";
+  await new Promise(resolve=>setTimeout(resolve,350));
+ }
+ $("sceneStatus").textContent="Image searches finished. Select the images you want to use.";
+}
+function downloadText(filename,text){
+ const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=filename;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadPlan(){
+ if(!scenes.length){$("sceneStatus").textContent="Create scenes first.";return;}
+ const output=scenes.map(s=>`SCENE ${s.id}\nNarration: ${s.text}\nImage search: ${s.query}\nSelected image: ${s.url||"Not selected"}\nCreator: ${s.credit||"Not selected"}\nLicense: ${s.license||"Not selected"}\n`).join("\n");
+ downloadText("documentary-scene-plan.txt",output);
+}
+function loadVoices(){
+ const voices=speechSynthesis.getVoices();
+ const select=$("voiceSelect");const previous=select.value;
+ select.innerHTML='<option value="">Default device voice</option>';
+ voices.forEach((v,i)=>{
+  const op=document.createElement("option");op.value=String(i);
+  op.textContent=v.name+" ("+v.lang+")";select.appendChild(op);
+ });
+ if(previous)select.value=previous;
+}
+if("speechSynthesis" in window){
+ loadVoices();speechSynthesis.onvoiceschanged=loadVoices;
+}
+$("playVoice").onclick=()=>{
+ const text=$("script").value.trim();if(!text)return alert("Paste your script first.");
+ if(!("speechSynthesis" in window))return alert("Speech playback is not supported by this browser.");
+ speechSynthesis.cancel();
+ const utter=new SpeechSynthesisUtterance(text);
+ const voices=speechSynthesis.getVoices();
+ const index=$("voiceSelect").value;
+ if(index!==""&&voices[Number(index)])utter.voice=voices[Number(index)];
+ speechSynthesis.speak(utter);
+};
+$("pauseVoice").onclick=()=>{
+ if(!("speechSynthesis" in window))return;
+ if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause();
+};
+$("stopVoice").onclick=()=>{if("speechSynthesis" in window)speechSynthesis.cancel();};
+$("audioFile").onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(audioUrl)URL.revokeObjectURL(audioUrl);
+ audioUrl=URL.createObjectURL(file);
+ $("audioPlayer").src=audioUrl;$("audioPlayer").style.display="block";
+ $("exportStatus").textContent="Voice-over loaded. It can be included in the video export if your browser supports audio recording.";
+};
+$("makeThumb").onclick=()=>{
+ const text=$("thumbnailText").value.trim()||$("projectTitle").value.trim()||"YOUR DOCUMENTARY";
+ $("thumbnail").textContent=text.toUpperCase();
+};
+$("saveThumb").onclick=()=>{
+ const el=$("thumbnail");
+ const canvas=document.createElement("canvas");canvas.width=1280;canvas.height=720;
+ const c=canvas.getContext("2d");
+ const g=c.createLinearGradient(0,0,1280,720);g.addColorStop(0,"#10182e");g.addColorStop(.55,"#6240a5");g.addColorStop(1,"#101525");
+ c.fillStyle=g;c.fillRect(0,0,1280,720);
+ c.fillStyle="rgba(0,0,0,.3)";c.fillRect(0,0,1280,720);
+ let text=el.textContent||"DOCUMENTARY";
+ c.textAlign="center";c.textBaseline="middle";c.fillStyle="white";
+ let size=100;c.font=`900 ${size}px Arial`;
+ while(c.measureText(text).width>1120&&size>35){size-=5;c.font=`900 ${size}px Arial`;}
+ const words=text.split(" ");let lines=[],line="";
+ for(const word of words){const test=line?line+" "+word:word;if(c.measureText(test).width>1080&&line){lines.push(line);line=word;}else line=test;}
+ if(line)lines.push(line);
+ const lineHeight=size*1.15,startY=360-(lines.length-1)*lineHeight/2;
+ c.shadowColor="#000";c.shadowBlur=18;
+ lines.forEach((l,i)=>c.fillText(l,640,startY+i*lineHeight));
+ canvas.toBlob(blob=>{const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="documentary-thumbnail.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},"image/png");
+};
+$("previous").onclick=()=>showScene(currentScene-1);
+$("next").onclick=()=>showScene(currentScene+1);
+$("makeScenes").onclick=createScenes;
+$("searchAll").onclick=searchAll;
+$("downloadPlan").onclick=downloadPlan;
+$("clear").onclick=()=>{
+ $("script").value="";$("projectTitle").value="";scenes=[];currentScene=0;
+ renderScenes();updatePreview();$("sceneStatus").textContent="Cleared. Paste a new script to begin.";
+};
+function loadImage(url){
+ return new Promise(resolve=>{
+  if(!url)return resolve(null);
+  const img=new Image();img.crossOrigin="anonymous";
+  img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=url;
+ });
+}
+function wrapText(ctx,text,maxWidth){
+ const words=text.split(/\s+/);let lines=[],line="";
+ for(const word of words){
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;
+ }
+ if(line)lines.push(line);return lines;
+}
+function drawFrame(ctx,w,h,img,text,title,progress,sceneIndex){
+ const bg=ctx.createLinearGradient(0,0,w,h);
+ bg.addColorStop(0,"#111b35");bg.addColorStop(.5,"#243956");bg.addColorStop(1,"#080c17");
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ if(img){
+  const scale=Math.max(w/img.width,h/img.height)*(1+progress*.12);
+  const iw=img.width*scale,ih=img.height*scale;
+  const drift=(progress-.5)*w*.06;
+  ctx.save();ctx.translate((w-iw)/2+drift,(h-ih)/2);ctx.drawImage(img,0,0,iw,ih);ctx.restore();
+ }
+ const shade=ctx.createLinearGradient(0,0,0,h);
+ shade.addColorStop(0,"rgba(0,0,0,.12)");shade.addColorStop(.45,"rgba(0,0,0,.15)");shade.addColorStop(1,"rgba(0,0,0,.88)");
+ ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle="rgba(255,255,255,.8)";
+ const pad=w*.06;ctx.textAlign="left";ctx.textBaseline="alphabetic";
+ ctx.font=`bold ${Math.max(15,w*.018)}px Arial`;
+ ctx.fillText((title||"DOCUMENTARY").toUpperCase().slice(0,70),pad,h*.12);
+ ctx.fillStyle="#b9a8ff";ctx.fillRect(pad,h*.16,w*.12,Math.max(3,h*.006));
+ ctx.fillStyle="white";ctx.font=`bold ${Math.max(20,w*.032)}px Arial`;
+ const lines=wrapText(ctx,text, w-pad*2).slice(0,5);
+ const lineHeight=Math.max(26,w*.042);
+ const total=lines.length*lineHeight;
+ let y=h*.82-total;
+ lines.forEach(line=>{ctx.fillText(line,pad,y);y+=lineHeight;});
+ ctx.fillStyle="rgba(255,255,255,.7)";ctx.font=`${Math.max(11,w*.013)}px Arial`;
+ ctx.fillText("SCENE "+(sceneIndex+1),pad,h*.94);
+}
+async function exportVideo(){
+ if(!scenes.length){$("exportStatus").textContent="Create your scene plan first.";return;}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
+  $("exportStatus").textContent="Video recording is not supported by this browser. Try an updated Chrome browser.";
+  return;
+ }
+ const width=Number($("quality").value);
+ const ratio=$("ratio").value.split(":").map(Number);
+ const height=Math.round(width*ratio[1]/ratio[0]);
+ const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+ const ctx=canvas.getContext("2d");
+ const images=[];
+ $("exportStatus").textContent="Preparing scene images...";
+ for(let i=0;i<scenes.length;i++){
+  images.push(await loadImage(scenes[i].image));
+  $("renderProgress").style.width=Math.round((i+1)/scenes.length*20)+"%";
+ }
+ const canvasStream=canvas.captureStream(30);
+ let audioContext=null,audioSource=null,audioDestination=null;
+ const player=$("audioPlayer");
+ const tracks=[...canvasStream.getVideoTracks()];
+ if(player.src){
+  try{
+   audioContext=new(window.AudioContext||window.webkitAudioContext)();
+   audioSource=audioContext.createMediaElementSource(player);
+   audioDestination=audioContext.createMediaStreamDestination();
+   audioSource.connect(audioDestination);
+   audioSource.connect(audioContext.destination);
+   audioDestination.stream.getAudioTracks().forEach(t=>tracks.push(t));
+  }catch(e){$("exportStatus").textContent="Could not attach audio. Exporting video without narration.";}
+ }
+ const stream=new MediaStream(tracks);
+ let mime="video/webm;codecs=vp9,opus";
+ if(!MediaRecorder.isTypeSupported(mime)){
+  mime="video/webm;codecs=vp8,opus";
+  if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
+ }
+ let recorder;
+ try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});}
+ catch(e){$("exportStatus").textContent="Your browser could not start video export: "+e.message;return;}
+ const chunks=[];
+ recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+ const done=new Promise(resolve=>recorder.onstop=resolve);
+ const target=Number($("duration").value);
+ const hasAudio=!!player.src&&Number.isFinite(player.duration)&&player.duration>0;
+ const totalTime=hasAudio?player.duration:target;
+ const durations=scenes.map(s=>Math.max(1,s.text.split(/\s+/).length));
+ const totalWords=durations.reduce((a,b)=>a+b,0);
+ const sceneStarts=[];let sum=0;
+ durations.forEach(d=>{sceneStarts.push(sum/totalWords*totalTime);sum+=d;});
+ const sceneEnds=sceneStarts.map((start,i)=>i===scenes.length-1?totalTime:sceneStarts[i+1]);
+ let active=true;
+ recorder.start(500);
+ if(hasAudio){
+  try{player.currentTime=0;await audioContext.resume();await player.play();}
+  catch(e){$("exportStatus").textContent="Audio playback could not start. Exporting silent video.";}
+ }
+ const start=performance.now();
+ let lastScene=-1;
+ function frame(now){
+  if(!active)return;
+  const elapsed=(now-start)/1000;
+  const t=hasAudio?player.currentTime:elapsed;
+  if(t>=totalTime||(hasAudio&&player.ended)){
+   active=false;recorder.stop();return;
+  }
+  let index=sceneStarts.findIndex((v,i)=>t>=v&&t<sceneEnds[i]);
+  if(index<0)index=scenes.length-1;
+  if(index!==lastScene){
+   currentScene=index;lastScene=index;
+   $("previewCount").textContent=`Rendering scene ${index+1} of ${scenes.length}`;
+  }
+  const duration=Math.max(.1,sceneEnds[index]-sceneStarts[index]);
+  const progress=Math.min(1,Math.max(0,(t-sceneStarts[index])/duration));
+  drawFrame(ctx,width,height,images[index],scenes[index].text,$("projectTitle").value,progress,index);
+  $("renderProgress").style.width=(20+Math.round(t/totalTime*75))+"%";
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+ await done;
+ if(player.src)player.pause();
+ if(audioContext){try{await audioContext.close();}catch(e){}}
+ const blob=new Blob(chunks,{type:mime});
+ const url=URL.createObjectURL(blob);
+ $("videoDownload").href=url;$("videoDownload").style.display="inline-block";
+ $("videoDownload").download="documentary.webm";
+ $("exportStatus").textContent=`Export complete. File size: ${(blob.size/1024/1024).toFixed(1)} MB. Format: WebM.`;
+ $("renderProgress").style.width="100%";
+}
+$("exportVideo").onclick=()=>{
+ if(recording)return;
+ recording=true;$("exportVideo").disabled=true;
+ exportVideo().catch(e=>{$("exportStatus").textContent="Export failed: "+e.message;})
+ .finally(()=>{recording=false;$("exportVideo").disabled=false;});
+};
+</script>
+</body>
+</html>
