@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Documentary Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#111a2d;border-bottom:1px solid #293653}
+h1{font-size:24px;margin:0 0 8px}
+header p{color:#aab6ca;margin:0;font-size:13px}
+main{max-width:850px;margin:auto;padding:18px}
+.panel{background:#131d30;border:1px solid #293653;border-radius:14px;padding:17px;margin-bottom:17px}
+h2{font-size:17px;margin:0 0 15px}
+label{display:block;color:#c7d1e2;font-size:13px;margin:13px 0 7px}
+textarea,select,input{width:100%;padding:13px;background:#0b1323;color:white;border:1px solid #344563;border-radius:9px;font-size:15px}
+textarea{min-height:150px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#6578ff;color:white;font-size:16px;font-weight:bold;margin-top:16px}
+button:active{opacity:.8}
+#preview{white-space:pre-wrap;color:#c8d5ea;line-height:1.6;font-size:14px}
+.note{font-size:12px;color:#9eacc4;line-height:1.6}
+footer{text-align:center;color:#8290a8;font-size:12px;padding:25px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 AI Documentary Studio</h1>
+<p>Create cinematic documentary projects from your phone.</p>
+</header>
+<main>
+<section class="panel">
+<h2>01 — Your Documentary</h2>
+<label>Documentary title</label>
+<input id="title" placeholder="Enter your documentary title">
+<label>Paste your narration script</label>
+<textarea id="script" placeholder="Paste your complete documentary narration here..."></textarea>
+<label>Or upload your voice-over audio</label>
+<input id="audio" type="file" accept="audio/*">
+<p class="note">Your audio stays in this browser session. You can use an existing voice-over.</p>
+</section>
+
+<section class="panel">
+<h2>02 — Video Settings</h2>
+<div class="grid">
+<div>
+<label>Video duration</label>
+<select id="duration">
+<option>30 seconds</option>
+<option>60 seconds</option>
+<option>2 minutes</option>
+<option>5 minutes</option>
+<option>10 minutes</option>
+<option>15 minutes</option>
+</select>
+</div>
+<div>
+<label>Video format</label>
+<select id="format">
+<option value="9:16">9:16 — Shorts</option>
+<option value="16:9">16:9 — YouTube</option>
+</select>
+</div>
+<div>
+<label>Resolution</label>
+<select id="resolution">
+<option>720p</option>
+<option selected>1080p</option>
+<option>4K (device dependent)</option>
+</select>
+</div>
+<div>
+<label>Visual style</label>
+<select id="style">
+<option>Cinematic Documentary</option>
+<option>Historical Documentary</option>
+<option>Dark Mystery</option>
+<option>Science Documentary</option>
+<option>News Documentary</option>
+</select>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>03 — Generate Project</h2>
+<p class="note">This starter version prepares your project details. Automatic AI narration, footage search, animation and MP4 rendering will be added in later development steps.</p>
+<button onclick="generate()">Prepare My Documentary</button>
+</section>
+
+<section class="panel">
+<h2>Project Preview</h2>
+<div id="preview">Your documentary project will appear here.</div>
+</section>
+</main>
+<footer>AI Documentary Studio · Free starter edition</footer>
+<script>
+function generate(){
+const title=document.getElementById('title').value.trim();
+const script=document.getElementById('script').value.trim();
+const audio=document.getElementById('audio').files[0];
+if(!title){alert('Please enter a documentary title.');return;}
+if(!script&&!audio){alert('Please paste a script or upload voice-over audio.');return;}
+const details={
+title:title,
+script:script,
+duration:document.getElementById('duration').value,
+format:document.getElementById('format').value,
+resolution:document.getElementById('resolution').value,
+style:document.getElementById('style').value,
+audio:audio?audio.name:'No audio uploaded'
+};
+document.getElementById('preview').textContent=
+'PROJECT READY\n\n'+
+'Title: '+details.title+'\n'+
+'Duration: '+details.duration+'\n'+
+'Format: '+details.format+'\n'+
+'Resolution: '+details.resolution+'\n'+
+'Style: '+details.style+'\n'+
+'Audio: '+details.audio+'\n\n'+
+'Script:\n'+(details.script||'Audio narration uploaded.');
+}
+</script>
+</body>
+</html>
