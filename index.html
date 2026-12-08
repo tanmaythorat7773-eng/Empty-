@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Documentary Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:#f5f6fa;font-family:Arial,sans-serif}
+header{padding:20px 5%;border-bottom:1px solid #222b3b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:21px;font-weight:bold;color:#8b9cff}
+.status{font-size:12px;color:#f4c46a}
+main{max-width:1050px;margin:30px auto;padding:0 16px}
+h1{font-size:30px;margin-bottom:8px}
+.sub{color:#9da8ba;line-height:1.5}
+.panel{background:#111827;border:1px solid #263247;border-radius:15px;padding:20px;margin-top:22px}
+label{display:block;margin:16px 0 8px;font-weight:bold;font-size:14px}
+textarea,input,select{width:100%;background:#080e19;border:1px solid #344157;border-radius:9px;padding:13px;color:white;font-size:15px}
+textarea{min-height:190px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+button{border:0;border-radius:9px;padding:13px 17px;font-size:14px;font-weight:bold;cursor:pointer}
+.primary{background:#657cff;color:white;width:100%;margin-top:20px}
+.secondary{background:#263247;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.note{font-size:12px;color:#9da8ba;line-height:1.6}
+#result{white-space:pre-wrap;color:#b8c6dc;line-height:1.6;overflow-wrap:anywhere}
+footer{text-align:center;color:#748096;padding:35px;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🎬 AI DOCUMENTARY STUDIO</div>
+ <div class="status" id="status">● Checking backend...</div>
+</header>
+
+<main>
+ <h1>Create Cinematic Documentaries</h1>
+ <p class="sub">Turn your documentary script into a production project with a cinematic 2.5D workflow.</p>
+
+ <section class="panel">
+  <h2>01 — Your Documentary</h2>
+
+  <label for="title">Project title</label>
+  <input id="title" placeholder="Enter documentary title">
+
+  <label for="script">Complete documentary script</label>
+  <textarea id="script" placeholder="Paste your complete documentary script here..."></textarea>
+
+  <div class="grid">
+   <div>
+    <label for="duration">Target duration (minutes)</label>
+    <input id="duration" type="number" min="1" max="180" value="10">
+   </div>
+   <div>
+    <label for="ratio">Video aspect ratio</label>
+    <select id="ratio">
+     <option value="16:9">16:9 — YouTube</option>
+     <option value="9:16">9:16 — Shorts / Reels</option>
+    </select>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>02 — Production Style</h2>
+  <div class="grid">
+   <div>
+    <label for="language">Narration language</label>
+    <select id="language">
+     <option>English (US)</option>
+     <option>Hindi</option>
+    </select>
+   </div>
+   <div>
+    <label for="voice">Voice style</label>
+    <select id="voice">
+     <option>Natural male narrator</option>
+     <option>Natural female narrator</option>
+     <option>Deep documentary narrator</option>
+     <option>Calm storyteller</option>
+    </select>
+   </div>
+   <div>
+    <label for="visual">Visual style</label>
+    <select id="visual">
+     <option>Cinematic 2.5D Documentary</option>
+     <option>Realistic Documentary</option>
+     <option>Dark Cinematic</option>
+     <option>Historical Documentary</option>
+    </select>
+   </div>
+   <div>
+    <label for="quality">Output quality target</label>
+    <select id="quality">
+     <option>1080p</option>
+     <option>4K</option>
+    </select>
+   </div>
+  </div>
+  <p class="note">Quality is a requested target, not a guarantee. Actual output depends on the connected rendering service.</p>
+ </section>
+
+ <section class="panel">
+  <h2>03 — Generate Project</h2>
+  <p class="note">Your project settings will be sent to your Render backend. Full AI production requires additional connected services.</p>
+  <button class="primary" id="generate" onclick="generateProject()">🚀 GENERATE DOCUMENTARY PROJECT</button>
+  <div id="result" style="margin-top:18px"></div>
+ </section>
+</main>
+
+<footer>AI DOCUMENTARY STUDIO · Production workspace</footer>
+
+<script>
+const API_URL = "https://empty-3c7g.onrender.com";
+
+async function checkBackend(){
+ const status=document.getElementById("status");
+ try{
+  const response=await fetch(API_URL+"/api/health");
+  if(!response.ok) throw new Error("Backend unavailable");
+  const data=await response.json();
+  status.textContent=data.success
+   ? "● Backend Connected"
+   : "● Backend Error";
+  status.style.color=data.success?"#58db9b":"#ff7272";
+ }catch(error){
+  status.textContent="● Backend Offline";
+  status.style.color="#ff7272";
+ }
+}
+
+async function generateProject(){
+ const title=document.getElementById("title").value.trim();
+ const script=document.getElementById("script").value.trim();
+ const duration=Number(document.getElementById("duration").value);
+ const result=document.getElementById("result");
+ const button=document.getElementById("generate");
+
+ if(!title||!script){
+  result.textContent="Please enter a project title and complete script.";
+  return;
+ }
+ if(!Number.isInteger(duration)||duration<1||duration>180){
+  result.textContent="Choose a duration between 1 and 180 minutes.";
+  return;
+ }
+
+ const project={
+  title,
+  script,
+  duration,
+  ratio:document.getElementById("ratio").value,
+  language:document.getElementById("language").value,
+  voice:document.getElementById("voice").value,
+  visualStyle:document.getElementById("visual").value,
+  quality:document.getElementById("quality").value
+ };
+
+ button.disabled=true;
+ button.textContent="CONNECTING...";
+ result.textContent="Sending project settings to backend...";
+
+ try{
+  const response=await fetch(API_URL+"/api/generate",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(project)
+  });
+
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok){
+   throw new Error(data.message||"Generation endpoint is not ready yet.");
+  }
+
+  result.textContent=JSON.stringify(data,null,2);
+ }catch(error){
+  result.textContent=
+   "Backend connection response:\n"+error.message+
+   "\n\nYour backend health check is available, but the /api/generate endpoint still needs to be built.";
+ }finally{
+  button.disabled=false;
+  button.textContent="🚀 GENERATE DOCUMENTARY PROJECT";
+ }
+}
+
+checkBackend();
+</script>
+</body>
+</html>
